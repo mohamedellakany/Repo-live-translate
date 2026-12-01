@@ -97,7 +97,7 @@ export default function Home() {
         </View>
       </View>
 
-      {/* Android browsers: the Google Play app. Computers: install the website. iPhones: nothing yet (App Store later). */}
+      {/* Android browsers: the Google Play app. iPhones: the App Store app. Computers: install the website. */}
       <GetTheApp variant="card" />
       <InstallAppPrompt />
 

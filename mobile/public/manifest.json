@@ -40,6 +40,11 @@
       "platform": "play",
       "url": "https://play.google.com/store/apps/details?id=com.lisancast.app",
       "id": "com.lisancast.app"
+    },
+    {
+      "platform": "itunes",
+      "url": "https://apps.apple.com/app/lisancast-live-translation/id6841283026",
+      "id": "6841283026"
     }
   ],
   "prefer_related_applications": false

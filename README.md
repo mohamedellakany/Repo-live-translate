@@ -7,7 +7,7 @@ A **speaker** talks (in Arabic by default, or one of 13 other languages), and an
 - **Listeners** need no account. They type the speaker ID (or scan the speaker's QR code, or open their link) and start reading. Listeners who sign in can reread the sessions they attended later.
 - One codebase for **iOS, Android and Web** (Expo / React Native).
 
-**Live app:** [app.lisancast.com](https://app.lisancast.com) · **API health:** [api.lisancast.com/health](https://api.lisancast.com/health)
+**Live app:** [app.lisancast.com](https://app.lisancast.com) · [App Store](https://apps.apple.com/app/lisancast-live-translation/id6841283026) · [Google Play](https://play.google.com/store/apps/details?id=com.lisancast.app) · **API health:** [api.lisancast.com/health](https://api.lisancast.com/health)
 
 ```
 ┌───────────────┐  interim + final text  ┌───────────────────────────┐  source + translation  ┌───────────────┐

@@ -9,7 +9,7 @@ import { makeStyles, spacing, useTheme } from "@/theme";
 /*
  * Website on a computer only: offer to install LisanCast as an app (Chrome and Edge fire `beforeinstallprompt`;
  * we keep it and show an "Install" button). Phones don't see this card: Android gets the Google Play app instead
- * (GetTheApp), and iPhones will get the App Store app.
+ * (GetTheApp), and iPhones the App Store app.
  * Hidden once installed (opened as an app) or after the user dismisses it.
  */
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
