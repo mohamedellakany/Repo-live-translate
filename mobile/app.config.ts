@@ -31,6 +31,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     infoPlist: {
       UIBackgroundModes: ["audio"],
       ITSAppUsesNonExemptEncryption: false,
+      // Required by App Store Connect because a built-in Expo file module can read photos; LisanCast never asks for them.
+      NSPhotoLibraryUsageDescription: "LisanCast doesn't use your photo library. It never asks to read or save photos.",
     },
   },
   android: {
