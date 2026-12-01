@@ -105,10 +105,12 @@ export const ar: Record<TKey, string> = {
   "auth.continueWithGoogle": "المتابعة باستخدام Google",
   "auth.googleUnavailable": "يتطلب تسجيل الدخول عبر Google التطبيق المثبّت (وليس Expo Go).",
   "auth.googleFailed": "تعذّر تسجيل الدخول عبر Google. حاول مرة أخرى.",
+  "auth.appleFailed": "تعذّر تسجيل الدخول عبر Apple. حاول مرة أخرى.",
 
   "profile.header": "خطوة أخيرة",
   "profile.title": "اختر معرّفك كمتحدث",
   "profile.subtitle": "سجّلت الدخول عبر Google باسم {email}. اختر المعرّف الذي سيستخدمه المستمعون لمتابعتك.",
+  "profile.subtitleApple": "سجّلت الدخول عبر Apple باسم {email}. اختر المعرّف الذي سيستخدمه المستمعون لمتابعتك.",
 
   "verify.header": "تأكيد البريد",
   "verify.title": "تحقق من بريدك الإلكتروني",
@@ -284,6 +286,7 @@ export const ar: Record<TKey, string> = {
   "account.restartNote": "أعد تشغيل التطبيق لإكمال تغيير اتجاه الواجهة.",
   "account.security": "تسجيل الدخول والأمان",
   "account.googleLinked": "حساب Google مرتبط",
+  "account.appleLinked": "حساب Apple مرتبط",
   "account.changePassword": "تغيير كلمة المرور",
   "account.addPassword": "إضافة كلمة مرور",
   "account.signOut": "تسجيل الخروج",

@@ -104,6 +104,19 @@ const schema = z.object({
   // Google sign-in: comma-separated OAuth client IDs (web, iOS, Android) accepted as token audiences.
   GOOGLE_CLIENT_IDS: optional,
 
+  // Sign in with Apple: comma-separated identifiers accepted as the audience of Apple's identity tokens. The iOS
+  // app's bundle ID is the default; add a Services ID if a web sign-in is ever added. Set it empty to switch off.
+  APPLE_CLIENT_IDS: z.string().default("com.ellakany.livetranslate"),
+  // The web sign-in's "Services ID" (Apple Developer > Identifiers > Services IDs), e.g. app.lisancast.com. Optional:
+  // leave it blank and the web app doesn't show Continue with Apple. Its tokens are accepted in addition to the above.
+  APPLE_WEB_CLIENT_ID: optional,
+  // Optional, but Apple requires it: a "Sign in with Apple" key (Apple Developer > Keys) so the server can revoke
+  // a user's Apple connection when they delete their account. APPLE_PRIVATE_KEY is the .p8 file's contents
+  // (line breaks may be written as \n).
+  APPLE_TEAM_ID: optional,
+  APPLE_KEY_ID: optional,
+  APPLE_PRIVATE_KEY: optional,
+
   // Email (verification codes, password reset). Without SMTP_HOST, codes are printed to the console.
   SMTP_HOST: optional,
   SMTP_PORT: z.coerce.number().int().positive().default(587),
@@ -137,6 +150,12 @@ export const config = {
       ? true
       : parsed.data.CORS_ORIGINS.split(",").map((o) => o.trim()).filter(Boolean),
   googleClientIds: (parsed.data.GOOGLE_CLIENT_IDS ?? "").split(",").map((s) => s.trim()).filter(Boolean),
+  appleClientIds: [
+    ...parsed.data.APPLE_CLIENT_IDS.split(",").map((s) => s.trim()).filter(Boolean),
+    ...(parsed.data.APPLE_WEB_CLIENT_ID ? [parsed.data.APPLE_WEB_CLIENT_ID] : []),
+  ],
+  /** Whether the server can talk to Apple's token API (needed to revoke tokens when an account is deleted). */
+  appleRevocation: !!(parsed.data.APPLE_TEAM_ID && parsed.data.APPLE_KEY_ID && parsed.data.APPLE_PRIVATE_KEY),
 };
 
 /** Which AI provider writes session summaries, or null when no key is configured. */
@@ -150,6 +169,10 @@ export const summaryProvider: "gemini" | "claude" | null = (() => {
 
 export const features = {
   googleSignIn: config.googleClientIds.length > 0,
+  /** The iPhone app (native sheet). */
+  appleSignIn: config.appleClientIds.length > 0,
+  /** The website (needs APPLE_WEB_CLIENT_ID). */
+  appleWebSignIn: !!config.APPLE_WEB_CLIENT_ID,
   email: !!config.SMTP_HOST,
   summaries: summaryProvider !== null,
   /** Natural read-aloud voice (see tts.ts). */

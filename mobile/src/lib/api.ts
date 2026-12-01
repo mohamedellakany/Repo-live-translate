@@ -8,6 +8,7 @@ export interface User {
   emailVerified: boolean;
   hasPassword: boolean;
   googleLinked: boolean;
+  appleLinked: boolean;
   /** Speaking (broadcasting) is by approval; listening is open to everyone. */
   canSpeak: boolean;
   /** May open the admin pages (Usage, approvals, speakers). */
@@ -101,14 +102,28 @@ export interface TranscriptSegment {
 export interface ServerConfig {
   appName: string;
   /** `liveMode: false` means the server has switched the "Live" translation mode off. */
-  features: { googleSignIn: boolean; email: boolean; summaries: boolean; tts?: boolean; liveMode?: boolean };
+  /** `appleSignIn` is the iPhone app; `appleWebSignIn` is the website. */
+  features: { googleSignIn: boolean; appleSignIn?: boolean; appleWebSignIn?: boolean; email: boolean; summaries: boolean; tts?: boolean; liveMode?: boolean };
+  /** Public identifier the website's Apple sign-in starts with (null when web sign-in is off). */
+  appleWebClientId?: string | null;
   /** Languages the server offers; `target` is the listening languages that are currently switched on. */
   languages?: { target: { code: string }[]; defaultTarget: string };
 }
 export type AuthResult = { token: string; user: User };
-export type GoogleResult =
+/** Result of a Google or Apple sign-in: a session, or (first time) the profile still needing a speaker ID. */
+export type SocialResult =
   | AuthResult
   | { needsProfile: true; signupToken: string; profile: { email: string; displayName: string; suggestedUsername: string } };
+export type SocialProvider = "google" | "apple";
+/** What the iPhone's Sign in with Apple sheet returns that the server needs. */
+export interface AppleCredential {
+  identityToken: string;
+  authorizationCode: string | null;
+  /** Apple only gives the name the first time. */
+  name: string | null;
+  /** Website only: the page address the sign-in ran on (Apple needs it to exchange the code). */
+  redirectUri?: string | null;
+}
 
 export class ApiError extends Error {
   constructor(message: string, readonly status: number) {
@@ -174,9 +189,12 @@ export const api = {
   register: (input: { username: string; email: string; displayName: string; password: string }) =>
     request<AuthResult>("POST", "/api/auth/register", input),
   login: (login: string, password: string) => request<AuthResult>("POST", "/api/auth/login", { login, password }),
-  google: (idToken: string) => request<GoogleResult>("POST", "/api/auth/google", { idToken }),
+  google: (idToken: string) => request<SocialResult>("POST", "/api/auth/google", { idToken }),
   googleComplete: (input: { signupToken: string; username: string; displayName: string }) =>
     request<AuthResult>("POST", "/api/auth/google/complete", input),
+  apple: (input: AppleCredential) => request<SocialResult>("POST", "/api/auth/apple", input),
+  appleComplete: (input: { signupToken: string; username: string; displayName: string }) =>
+    request<AuthResult>("POST", "/api/auth/apple/complete", input),
   sendVerification: () => request<{ ok: true }>("POST", "/api/auth/verify-email/send", {}),
   verifyEmail: (code: string) => request<{ user: User }>("POST", "/api/auth/verify-email", { code }),
   forgotPassword: (email: string) => request<{ ok: true }>("POST", "/api/auth/password/forgot", { email }),

@@ -9,12 +9,23 @@ import { USERNAME_RE } from "@/lib/format";
 import { routeAfterAuth } from "@/lib/postAuth";
 import { makeStyles, spacing } from "@/theme";
 
-/** After a first Google sign-in: pick a speaker ID, then verify the email with a code. */
+/**
+ * After a first Google or Apple sign-in: pick a speaker ID. Google accounts then verify the email with a code;
+ * Apple has already verified it.
+ */
 export default function CompleteProfile() {
   const styles = useStyles();
   const { t } = useI18n();
-  const { completeGoogleSignUp } = useAuth();
-  const params = useLocalSearchParams<{ signupToken: string; email: string; displayName: string; suggestedUsername: string; next?: string }>();
+  const { completeGoogleSignUp, completeAppleSignUp } = useAuth();
+  const params = useLocalSearchParams<{
+    signupToken: string;
+    email: string;
+    displayName: string;
+    suggestedUsername: string;
+    provider?: string;
+    next?: string;
+  }>();
+  const isApple = params.provider === "apple";
   const [displayName, setDisplayName] = useState(params.displayName ?? "");
   const [username, setUsername] = useState(params.suggestedUsername ?? "");
   const [error, setError] = useState<string | null>(null);
@@ -29,7 +40,8 @@ export default function CompleteProfile() {
     setError(null);
     setLoading(true);
     try {
-      const user = await completeGoogleSignUp({ signupToken: params.signupToken, username: clean, displayName: displayName.trim() });
+      const complete = isApple ? completeAppleSignUp : completeGoogleSignUp;
+      const user = await complete({ signupToken: params.signupToken, username: clean, displayName: displayName.trim() });
       routeAfterAuth(user, params.next || "/speak");
     } catch (e) {
       setError((e as Error).message);
@@ -43,7 +55,7 @@ export default function CompleteProfile() {
   return (
     <Screen scroll header={<AppHeader title={t("profile.header")} />}>
       <Text style={styles.title}>{t("profile.title")}</Text>
-      <Text style={styles.subtitle}>{t("profile.subtitle", { email: params.email })}</Text>
+      <Text style={styles.subtitle}>{t(isApple ? "profile.subtitleApple" : "profile.subtitle", { email: params.email })}</Text>
       {error && <Banner tone="error" text={error} />}
       <TextField label={t("auth.displayName")} value={displayName} onChangeText={setDisplayName} autoComplete="name" />
       <TextField

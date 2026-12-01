@@ -107,11 +107,13 @@ export const en = {
   "auth.continueWithGoogle": "Continue with Google",
   "auth.googleUnavailable": "Google sign-in needs the installed app (not Expo Go).",
   "auth.googleFailed": "Google sign-in failed. Please try again.",
+  "auth.appleFailed": "Sign in with Apple failed. Please try again.",
 
-  // complete Google profile
+  // complete Google/Apple profile
   "profile.header": "Almost done",
   "profile.title": "Choose your speaker ID",
   "profile.subtitle": "Signed in with Google as {email}. Pick the ID listeners will use to follow you.",
+  "profile.subtitleApple": "Signed in with Apple as {email}. Pick the ID listeners will use to follow you.",
 
   // verify email
   "verify.header": "Verify email",
@@ -297,6 +299,7 @@ export const en = {
   "account.restartNote": "Restart the app to finish switching the layout direction.",
   "account.security": "Sign-in & security",
   "account.googleLinked": "Google account connected",
+  "account.appleLinked": "Apple account connected",
   "account.changePassword": "Change password",
   "account.addPassword": "Add a password",
   "account.signOut": "Sign out",

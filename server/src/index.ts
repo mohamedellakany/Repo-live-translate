@@ -29,8 +29,13 @@ httpServer.listen(config.PORT, () => {
   console.log(`LisanCast server listening on http://localhost:${config.PORT}`);
   console.log(`Translation provider: ${translator.providerName}`);
   console.log(
-    `Features: Google sign-in ${features.googleSignIn ? "on" : "off"} · email ${features.email ? "SMTP" : "console (dev)"} · AI summaries ${summaryProvider ? `on (${summaryProvider})` : "off"}`,
+    `Features: Google sign-in ${features.googleSignIn ? "on" : "off"} · Apple sign-in ${features.appleSignIn ? "on" : "off"} · email ${features.email ? "SMTP" : "console (dev)"} · AI summaries ${summaryProvider ? `on (${summaryProvider})` : "off"}`,
   );
+  if (config.NODE_ENV === "production" && features.appleSignIn && !config.appleRevocation) {
+    console.warn(
+      "⚠️  Sign in with Apple is on, but APPLE_TEAM_ID / APPLE_KEY_ID / APPLE_PRIVATE_KEY are not set: deleting an account won't disconnect the user's Apple ID (App Store Review requires it).",
+    );
+  }
   if (config.NODE_ENV === "production" && !features.email) {
     console.warn("⚠️  SMTP is not configured: verification and password-reset codes will only be printed to the log.");
   }

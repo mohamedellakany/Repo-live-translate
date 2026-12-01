@@ -29,7 +29,10 @@ export function createApp() {
   });
   app.get("/api/languages", (_req, res) => res.json(languages()));
   /** Public client configuration: which optional features this server has enabled. */
-  app.get("/api/config", (_req, res) => res.json({ appName: config.APP_NAME, features, languages: languages() }));
+  // appleWebClientId is public (the browser needs it to start Sign in with Apple); it isn't a secret.
+  app.get("/api/config", (_req, res) =>
+    res.json({ appName: config.APP_NAME, features, appleWebClientId: config.APPLE_WEB_CLIENT_ID ?? null, languages: languages() }),
+  );
   app.use("/api/auth", authRouter);
   app.use("/api/admin", adminRouter);
   app.use("/api/speakers", speakersRouter);

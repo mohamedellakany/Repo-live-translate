@@ -240,6 +240,28 @@ Set `TRANSLATION_PROVIDER`. Optionally, `TRANSLATION_PREVIEW_PROVIDER` uses a di
 | `azure` (used in production) | `AZURE_TRANSLATOR_KEY`, `AZURE_TRANSLATOR_REGION` | ~100–400 ms | Microsoft Azure AI Translator. Fast and inexpensive; the free F0 tier includes 2M characters per month. Supports all of LisanCast's languages (Dari as `prs`). |
 | `claude` | `ANTHROPIC_API_KEY` | ~1–2 s | Best with dialects, idioms and unpunctuated speech. Model via `CLAUDE_MODEL` (default `claude-opus-5-5`, low effort). Server-side refusal fallbacks enabled. For lower latency and cost, set `CLAUDE_MODEL=claude-haiku-5-5`. |
 
+### Sign in with Apple (iPhone)
+
+The App Store requires Sign in with Apple wherever Google sign-in is offered, so the iPhone app shows **Continue with Apple** above **Continue with Google**. The website shows it too, when `APPLE_WEB_CLIENT_ID` is set. Android doesn't show it.
+
+- **iPhone** uses Apple's native sheet. The server accepts tokens made for the bundle ID (`APPLE_CLIENT_IDS`, default `com.ellakany.livetranslate`; if you change the bundle ID, change this too).
+- **Website** uses Apple's JS SDK in a popup. Its tokens are made for the **Services ID** (`APPLE_WEB_CLIENT_ID`), which the server also accepts.
+
+One-time setup in your Apple Developer account:
+
+1. **App ID:** the app's ID needs the **Sign in with Apple** capability. EAS turns it on by itself on the first build, because `app.config.ts` asks for it.
+2. **Key:** create a key with **Sign in with Apple** enabled, linked to the app's ID, and download the `.p8` file. Apple only lets you download it once. Note the **Key ID** and your **Team ID**.
+3. **Services ID (website only):** under Identifiers, create a **Services ID** (e.g. `com.lisancast.web`). Enable **Sign in with Apple** on it, set the **primary App ID** to the app's ID, and under **Domains and Subdomains** add `app.lisancast.com`. Under **Return URLs** add `https://app.lisancast.com`. Apple only accepts registered https domains, so the website button won't work on `localhost`. Test it on the deployed site.
+4. **Server:** in `server/.env.production`, set `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` (the `.p8` contents on one line, with line breaks written as `\n`), and `APPLE_WEB_CLIENT_ID` (the Services ID). Without the key, signing in works, but deleting an account can't disconnect the user's Apple ID, and App Review requires that. A production server warns at startup if it's missing.
+
+How it behaves:
+
+- The first time, the person picks a speaker ID, as with Google. Apple has already verified their email, so no emailed code is needed.
+- If the email matches an existing account and Apple has verified it, Apple is linked to that account instead of creating a second one.
+- With **Hide My Email**, the account's email is an `@privaterelay.appleid.com` address. The server's emails (password reset, published-session emails) only reach it if your sending domain is registered under **Sign in with Apple for Email Communication** in the Apple Developer account.
+- The iPhone button needs a build that includes the native module: `eas build`, or `npm run build:ios`. The Expo Go app and older development builds don't show it.
+- The website's sign-in uses the same server code, so a new Apple account made on either one can sign in on the other.
+
 ### AI summaries
 
 Summaries are written automatically when a session ends (after its last sentences finish translating), so they're usually ready by the time the speaker opens **History**. Speakers can also regenerate them on demand. Signed-in listeners see the summary in **My sessions**.
@@ -368,7 +390,7 @@ Upload `mobile/dist` to Netlify, Vercel or S3 + CloudFront, and configure an SPA
 
 ### App Store & Google Play
 
-1. Change `ios.bundleIdentifier` / `android.package` in `mobile/app.config.ts` (currently `com.livetranslate.app`), and replace the icons in `mobile/assets/`.
+1. Change `ios.bundleIdentifier` / `android.package` in `mobile/app.config.ts` (currently `com.ellakany.livetranslate` and `com.lisancast.app`), and replace the icons in `mobile/assets/`. If you change the iOS bundle ID, change `APPLE_CLIENT_IDS` on the server to match.
 2. Set your production API URL in `mobile/eas.json` (`EXPO_PUBLIC_API_URL`, and `EXPO_PUBLIC_WEB_URL` for share links).
 3. Build and submit:
 
@@ -389,6 +411,8 @@ REST (`/api`). Routes marked 🔒 need `Authorization: Bearer <token>`.
 | Method | Path | Purpose |
 | --- | --- | --- |
 | `POST` | `/auth/register`, `/auth/login` | Create an account / sign in |
+| `POST` | `/auth/google`, `/auth/google/complete` | Sign in with a Google ID token. A new account then sends its chosen speaker ID to `/complete` |
+| `POST` | `/auth/apple`, `/auth/apple/complete` | Same with Apple: `{ identityToken, authorizationCode?, name?, redirectUri? }` (`redirectUri` is the website's address) |
 | `GET`, `PATCH`, `DELETE` | `/auth/me` 🔒 | Current user, update display name, delete account |
 | `GET` | `/speakers/:username` | Public speaker info and live status |
 | `GET` | `/sessions` 🔒 | The speaker's sessions |

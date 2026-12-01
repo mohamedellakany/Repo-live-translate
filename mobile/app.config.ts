@@ -22,7 +22,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ios: {
     // "com.livetranslate.app" is registered to another Apple developer, so iOS uses a unique identifier.
     bundleIdentifier: "com.ellakany.livetranslate",
+    // Each App Store upload needs a higher build number; the store build script sets it from the commit count.
+    buildNumber: process.env.IOS_BUILD_NUMBER ?? "1",
     supportsTablet: true,
+    // Sign in with Apple (the App Store requires it next to Google sign-in). The server accepts tokens whose
+    // audience is this bundle ID; see APPLE_CLIENT_IDS in server/.env.example.
+    usesAppleSignIn: true,
     infoPlist: {
       UIBackgroundModes: ["audio"],
       ITSAppUsesNonExemptEncryption: false,
@@ -52,6 +57,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   plugins: [
     "expo-router",
     "expo-secure-store",
+    "expo-apple-authentication",
     [
       "expo-speech-recognition",
       {

@@ -29,7 +29,7 @@ const PRIVACY: Record<UiLang, LegalSection[]> = {
     },
     {
       heading: "Information we collect",
-      body: "• Speaker accounts: name, username, email address, and a securely hashed password (or your Google account ID if you sign in with Google).\n• Session content: the text recognized from your speech, its translations, session titles, and basic statistics (start/end time, number of listeners, characters translated).\n• Listeners: listeners don't need an account. We process the speaker ID they enter and their connection to deliver captions. Listeners who choose to sign in also have an account (as above), and we record which sessions they attended and the language they read, so they can reopen them from \"My sessions\".\n• Technical data: IP address and device/browser information in server logs, used for security and troubleshooting.",
+      body: "• Speaker accounts: name, username, email address, and a securely hashed password (or your Google or Apple account ID if you sign in with Google or Apple; if you use Apple's \"Hide My Email\", we only receive Apple's forwarding address).\n• Session content: the text recognized from your speech, its translations, session titles, and basic statistics (start/end time, number of listeners, characters translated).\n• Listeners: listeners don't need an account. We process the speaker ID they enter and their connection to deliver captions. Listeners who choose to sign in also have an account (as above), and we record which sessions they attended and the language they read, so they can reopen them from \"My sessions\".\n• Technical data: IP address and device/browser information in server logs, used for security and troubleshooting.",
     },
     {
       heading: "Audio and speech recognition",
@@ -41,7 +41,7 @@ const PRIVACY: Record<UiLang, LegalSection[]> = {
     },
     {
       heading: "Service providers",
-      body: "We share data only as needed with providers that operate the service on our behalf: the translation provider (Microsoft Azure AI Translator, or DeepL, Google Cloud or Anthropic if we switch), Google Gemini (to write AI summaries and to generate the read-aloud voice from translated text; we ask Google not to store it), our email provider (to send codes), our hosting provider (Oracle Cloud), and error monitoring. Google receives sign-in requests if you choose \"Continue with Google\". These providers process data under their own privacy terms and only to provide the service to us.",
+      body: "We share data only as needed with providers that operate the service on our behalf: the translation provider (Microsoft Azure AI Translator, or DeepL, Google Cloud or Anthropic if we switch), Google Gemini (to write AI summaries and to generate the read-aloud voice from translated text; we ask Google not to store it), our email provider (to send codes), our hosting provider (Oracle Cloud), and error monitoring. Google receives sign-in requests if you choose \"Continue with Google\", and Apple if you choose \"Continue with Apple\". These providers process data under their own privacy terms and only to provide the service to us.",
     },
     {
       heading: "Who can see your sessions",
@@ -75,7 +75,7 @@ const PRIVACY: Record<UiLang, LegalSection[]> = {
     },
     {
       heading: "المعلومات التي نجمعها",
-      body: "• حسابات المتحدثين: الاسم واسم المستخدم والبريد الإلكتروني وكلمة مرور مشفّرة بشكل آمن (أو معرّف حساب Google عند تسجيل الدخول عبره).\n• محتوى الجلسات: النص المستخرج من كلامك وترجماته وعناوين الجلسات وإحصاءات أساسية (وقت البدء والانتهاء وعدد المستمعين وعدد الأحرف المترجمة).\n• المستمعون: لا يحتاج المستمعون إلى حساب. نعالج معرّف المتحدث الذي يدخلونه واتصالهم لإيصال الترجمة. المستمعون الذين يختارون تسجيل الدخول لديهم حساب أيضًا (كما سبق)، ونسجّل الجلسات التي حضروها واللغة التي قرأوا بها، ليتمكنوا من إعادة فتحها من «جلساتي».\n• بيانات تقنية: عنوان IP ومعلومات الجهاز أو المتصفح في سجلات الخادم، لأغراض الأمان وحل المشكلات.",
+      body: "• حسابات المتحدثين: الاسم واسم المستخدم والبريد الإلكتروني وكلمة مرور مشفّرة بشكل آمن (أو معرّف حساب Google أو Apple عند تسجيل الدخول عبرهما؛ وإذا استخدمت «إخفاء بريدي» من Apple فلا نتلقى سوى عنوان إعادة التوجيه الخاص بـ Apple).\n• محتوى الجلسات: النص المستخرج من كلامك وترجماته وعناوين الجلسات وإحصاءات أساسية (وقت البدء والانتهاء وعدد المستمعين وعدد الأحرف المترجمة).\n• المستمعون: لا يحتاج المستمعون إلى حساب. نعالج معرّف المتحدث الذي يدخلونه واتصالهم لإيصال الترجمة. المستمعون الذين يختارون تسجيل الدخول لديهم حساب أيضًا (كما سبق)، ونسجّل الجلسات التي حضروها واللغة التي قرأوا بها، ليتمكنوا من إعادة فتحها من «جلساتي».\n• بيانات تقنية: عنوان IP ومعلومات الجهاز أو المتصفح في سجلات الخادم، لأغراض الأمان وحل المشكلات.",
     },
     {
       heading: "الصوت والتعرّف على الكلام",
@@ -87,7 +87,7 @@ const PRIVACY: Record<UiLang, LegalSection[]> = {
     },
     {
       heading: "مزوّدو الخدمة",
-      body: "نشارك البيانات عند الحاجة فقط مع مزوّدين يشغّلون الخدمة نيابةً عنا: مزوّد الترجمة (Microsoft Azure AI Translator، أو DeepL أو Google Cloud أو Anthropic إذا غيّرناه)، وGoogle Gemini (لكتابة ملخصات الذكاء الاصطناعي وتوليد صوت القراءة من النص المترجم، ونطلب من Google عدم الاحتفاظ به)، ومزوّد البريد الإلكتروني (لإرسال الرموز)، ومزوّد الاستضافة (Oracle Cloud)، وخدمة مراقبة الأخطاء. تتلقى Google طلبات تسجيل الدخول إذا اخترت \"المتابعة باستخدام Google\". يعالج هؤلاء المزوّدون البيانات وفق شروط الخصوصية الخاصة بهم ولتقديم الخدمة لنا فقط.",
+      body: "نشارك البيانات عند الحاجة فقط مع مزوّدين يشغّلون الخدمة نيابةً عنا: مزوّد الترجمة (Microsoft Azure AI Translator، أو DeepL أو Google Cloud أو Anthropic إذا غيّرناه)، وGoogle Gemini (لكتابة ملخصات الذكاء الاصطناعي وتوليد صوت القراءة من النص المترجم، ونطلب من Google عدم الاحتفاظ به)، ومزوّد البريد الإلكتروني (لإرسال الرموز)، ومزوّد الاستضافة (Oracle Cloud)، وخدمة مراقبة الأخطاء. تتلقى Google طلبات تسجيل الدخول إذا اخترت \"المتابعة باستخدام Google\"، وتتلقاها Apple إذا اخترت \"المتابعة باستخدام Apple\". يعالج هؤلاء المزوّدون البيانات وفق شروط الخصوصية الخاصة بهم ولتقديم الخدمة لنا فقط.",
     },
     {
       heading: "من يمكنه رؤية جلساتك",
@@ -140,7 +140,7 @@ const TERMS: Record<UiLang, LegalSection[]> = {
     },
     {
       heading: "Third-party services",
-      body: "The service relies on third parties (device speech recognition, translation and AI providers, Google sign-in). Their availability and terms are outside our control.",
+      body: "The service relies on third parties (device speech recognition, translation and AI providers, Google and Apple sign-in). Their availability and terms are outside our control.",
     },
     {
       heading: "Availability and changes",
@@ -182,7 +182,7 @@ const TERMS: Record<UiLang, LegalSection[]> = {
     },
     {
       heading: "خدمات الأطراف الثالثة",
-      body: "تعتمد الخدمة على أطراف ثالثة (خدمة التعرّف على الكلام في الجهاز، ومزوّدي الترجمة والذكاء الاصطناعي، وتسجيل الدخول عبر Google). توفّر هذه الخدمات وشروطها خارج سيطرتنا.",
+      body: "تعتمد الخدمة على أطراف ثالثة (خدمة التعرّف على الكلام في الجهاز، ومزوّدي الترجمة والذكاء الاصطناعي، وتسجيل الدخول عبر Google وApple). توفّر هذه الخدمات وشروطها خارج سيطرتنا.",
     },
     {
       heading: "التوفّر والتغييرات",

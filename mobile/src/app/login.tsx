@@ -2,7 +2,7 @@ import { Link, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Text } from "react-native";
 import { useAuth } from "@/auth/AuthProvider";
-import { GoogleAuthSection } from "@/components/AuthExtras";
+import { SocialAuthSection } from "@/components/AuthExtras";
 import { AppHeader, Banner, Button, Screen, TextField } from "@/components/ui";
 import { useI18n } from "@/i18n";
 import { routeAfterAuth } from "@/lib/postAuth";
@@ -35,7 +35,7 @@ export default function Login() {
       <Text style={styles.title}>{t("auth.signInTitle")}</Text>
       <Text style={styles.subtitle}>{t("auth.signInSubtitle")}</Text>
       {error && <Banner tone="error" text={error} />}
-      <GoogleAuthSection next={next} />
+      <SocialAuthSection next={next} />
       <TextField
         label={t("auth.usernameOrEmail")}
         value={login}

@@ -2,7 +2,7 @@ import { Link, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Text } from "react-native";
 import { useAuth } from "@/auth/AuthProvider";
-import { GoogleAuthSection, LegalNotice } from "@/components/AuthExtras";
+import { SocialAuthSection, LegalNotice } from "@/components/AuthExtras";
 import { AppHeader, Banner, Button, Screen, TextField } from "@/components/ui";
 import { useI18n } from "@/i18n";
 import { USERNAME_RE } from "@/lib/format";
@@ -44,7 +44,7 @@ export default function Register() {
       <Text style={styles.title}>{t("auth.registerTitle")}</Text>
       <Text style={styles.subtitle}>{t("auth.registerSubtitle")}</Text>
       {error && <Banner tone="error" text={error} />}
-      <GoogleAuthSection next={next || "/speak"} />
+      <SocialAuthSection next={next || "/speak"} />
       <TextField
         label={t("auth.displayName")}
         placeholder={t("auth.displayNamePlaceholder")}

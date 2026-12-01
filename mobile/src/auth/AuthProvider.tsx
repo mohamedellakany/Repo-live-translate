@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { api, ApiError, setApiToken, type AuthResult, type GoogleResult, type User, setSignedOutHandler } from "@/lib/api";
+import { api, ApiError, setApiToken, setSignedOutHandler, type AppleCredential, type AuthResult, type SocialResult, type User } from "@/lib/api";
 import { storage } from "@/lib/storage";
 
 const TOKEN_KEY = "lt.token";
@@ -11,8 +11,11 @@ interface AuthState {
   signIn: (login: string, password: string) => Promise<User>;
   signUp: (input: { username: string; email: string; displayName: string; password: string }) => Promise<User>;
   /** Returns the user when signed in, or the pending profile when a new account still needs a speaker ID. */
-  signInWithGoogle: (idToken: string) => Promise<GoogleResult>;
+  signInWithGoogle: (idToken: string) => Promise<SocialResult>;
   completeGoogleSignUp: (input: { signupToken: string; username: string; displayName: string }) => Promise<User>;
+  /** Same for Sign in with Apple (iPhone). */
+  signInWithApple: (credential: AppleCredential) => Promise<SocialResult>;
+  completeAppleSignUp: (input: { signupToken: string; username: string; displayName: string }) => Promise<User>;
   verifyEmail: (code: string) => Promise<User>;
   resetPassword: (input: { email: string; code: string; password: string }) => Promise<User>;
   signOut: () => Promise<void>;
@@ -76,6 +79,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return res;
       },
       completeGoogleSignUp: async (input) => (await apply(await api.googleComplete(input)))!,
+      signInWithApple: async (credential) => {
+        const res = await api.apple(credential);
+        if ("token" in res) await apply(res);
+        return res;
+      },
+      completeAppleSignUp: async (input) => (await apply(await api.appleComplete(input)))!,
       verifyEmail: async (code) => {
         const { user } = await api.verifyEmail(code);
         setUser(user);

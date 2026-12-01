@@ -1,50 +1,66 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Platform, StyleSheet, Text, View } from "react-native";
 import { useAuth } from "@/auth/AuthProvider";
 import { useI18n } from "@/i18n";
+import type { AppleCredential, SocialProvider, SocialResult } from "@/lib/api";
 import { routeAfterAuth } from "@/lib/postAuth";
 import { useServerConfig } from "@/lib/serverConfig";
 import { makeStyles, spacing } from "@/theme";
+import { AppleSignInButton, useAppleSignInAvailable } from "./AppleSignInButton";
 import { GoogleSignInButton, googleSignInConfigured } from "./GoogleSignInButton";
 import { Banner } from "./ui";
 
-/** "Continue with Google" + divider, shown when both the app build and the server support it. */
-export function GoogleAuthSection({ next }: { next?: string }) {
+/**
+ * "Continue with Apple" (iPhone) and "Continue with Google" + divider, each shown only when this build/device and
+ * the server support it. Apple comes first: App Store rules require it to be at least as prominent as Google.
+ */
+export function SocialAuthSection({ next }: { next?: string }) {
   const styles = useStyles();
   const { t } = useI18n();
-  const { signInWithGoogle } = useAuth();
-  const { features } = useServerConfig();
+  const { signInWithGoogle, signInWithApple } = useAuth();
+  const { features, appleWebClientId } = useServerConfig();
+  const appleAvailable = useAppleSignInAvailable();
   const [error, setError] = useState<string | null>(null);
-  if (!googleSignInConfigured || !features.googleSignIn) return null;
+  // The website and the iPhone app each have their own Apple setting on the server.
+  const showApple = Platform.OS === "web" ? !!features.appleWebSignIn : appleAvailable && !!features.appleSignIn;
+  const showGoogle = googleSignInConfigured && features.googleSignIn;
+  if (!showApple && !showGoogle) return null;
 
-  const onCredential = async (idToken: string) => {
+  const finish = (res: SocialResult, provider: SocialProvider) => {
+    if ("needsProfile" in res) {
+      router.push({
+        pathname: "/complete-profile",
+        params: {
+          signupToken: res.signupToken,
+          email: res.profile.email,
+          displayName: res.profile.displayName,
+          suggestedUsername: res.profile.suggestedUsername,
+          provider,
+          next: next ?? "",
+        },
+      });
+    } else {
+      routeAfterAuth(res.user, next);
+    }
+  };
+
+  const attempt = async (provider: SocialProvider, signIn: () => Promise<SocialResult>) => {
     setError(null);
     try {
-      const res = await signInWithGoogle(idToken);
-      if ("needsProfile" in res) {
-        router.push({
-          pathname: "/complete-profile",
-          params: {
-            signupToken: res.signupToken,
-            email: res.profile.email,
-            displayName: res.profile.displayName,
-            suggestedUsername: res.profile.suggestedUsername,
-            next: next ?? "",
-          },
-        });
-      } else {
-        routeAfterAuth(res.user, next);
-      }
+      finish(await signIn(), provider);
     } catch (e) {
       setError((e as Error).message);
     }
   };
+  const onGoogle = (idToken: string) => attempt("google", () => signInWithGoogle(idToken));
+  const onApple = (credential: AppleCredential) => attempt("apple", () => signInWithApple(credential));
 
   return (
     <View style={{ gap: spacing.md }}>
       {error && <Banner tone="error" text={error} />}
-      <GoogleSignInButton onCredential={onCredential} onError={setError} />
+      {showApple && <AppleSignInButton onCredential={onApple} onError={setError} webClientId={appleWebClientId} />}
+      {showGoogle && <GoogleSignInButton onCredential={onGoogle} onError={setError} />}
       <View style={styles.divider}>
         <View style={styles.line} />
         <Text style={styles.or}>{t("common.or")}</Text>

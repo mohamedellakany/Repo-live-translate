@@ -10,6 +10,7 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { isAdminUser, isExpired, isOwner, toPublicUser, users, type UserRow } from "../db.js";
 import { signOutUser } from "../realtime.js";
+import { revokeAppleRefreshToken } from "../apple.js";
 import { grantSpeaking } from "../speaking.js";
 
 /*
@@ -153,6 +154,12 @@ adminRouter.delete("/speakers/:id", requireAuth, requireAdmin, async (req, res) 
   if (target.is_guest) return res.status(400).json({ error: "Guest accounts can't be deleted" });
   if (isOwner(target) || (target.is_admin && !isOwner(req.user!))) return res.status(400).json({ error: "Admin accounts can't be changed here" });
   await signOutUser(target.id); // ends a live broadcast and signs them out everywhere
+  // Disconnect their Apple ID too, as when people delete their own account.
+  if (target.apple_refresh_token && target.apple_client_id) {
+    await revokeAppleRefreshToken(target.apple_refresh_token, target.apple_client_id).catch((err) =>
+      console.warn("[apple] couldn't revoke the token for a deleted account:", (err as Error).message),
+    );
+  }
   await users.remove(target.id);
   res.status(204).end();
 });
