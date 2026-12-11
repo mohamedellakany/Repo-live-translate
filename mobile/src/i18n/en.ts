@@ -148,6 +148,7 @@ export const en = {
   "speak.titlePlaceholder": "e.g. Weekly team meeting",
   "speak.dialect": "Your Arabic dialect",
   "speak.dialectHint": "Choosing your dialect improves recognition accuracy.",
+  "speak.dialectHintIphone": "On iPhone, Arabic speech is recognized as Standard Arabic, which still understands this dialect. Android phones and computers recognize the dialect itself.",
   "speak.language": "You speak",
   "speak.languageHint": "The language you'll speak during this session.",
   "speech.languageNotSupportedOther": "Speech recognition for this language isn't available on this device. Try another browser or device.",
@@ -403,7 +404,6 @@ export const en = {
   "liveBar.live": "You're live",
   "liveBar.listeners": "{count} listening",
   "liveBar.back": "Back to broadcast",
-  "speak.keepGoingHint": "You can open other screens or check notes and you'll stay live. On a computer, keep LisanCast open in its own window (not a background tab) so the browser keeps hearing you.",
 };
 
 export type TKey = keyof typeof en;

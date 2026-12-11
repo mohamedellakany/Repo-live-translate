@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Redirect, router } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
+import { ActivityIndicator, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { useAuth } from "@/auth/AuthProvider";
 import { useBroadcast, useNow } from "@/broadcast/BroadcastProvider";
 import { CaptionFeed } from "@/components/CaptionFeed";
@@ -189,7 +189,8 @@ export default function Speak() {
             <SelectRow
               icon="mic-outline"
               label={t("speak.dialect")}
-              hint={t("speak.dialectHint")}
+              // iPhones only recognize Arabic as Standard / Saudi; other dialects fall back to it (useSpeechCapture).
+              hint={t(Platform.OS === "ios" && dialect !== "ar-SA" ? "speak.dialectHintIphone" : "speak.dialectHint")}
               value={t(`dialect.${dialect}`)}
               onPress={() => setPicker("dialect")}
             />
@@ -320,7 +321,6 @@ export default function Speak() {
       {notice && <Banner tone="warning" text={notice} />}
       {captureError && <Banner tone={captureError === "speech.interrupted" ? "warning" : "error"} text={t(captureError)} />}
       {!connected && <Banner tone="warning" icon="cloud-offline-outline" text={t("speak.connectionLost")} />}
-      <Text style={styles.hint}>{t("speak.keepGoingHint")}</Text>
 
       <View style={styles.feed}>
         <CaptionFeed
@@ -374,7 +374,6 @@ const useStyles = makeStyles((colors) => ({
   infoValue: { color: colors.textMuted, fontSize: 15 },
   pinRow: { flexDirection: "row", gap: spacing.sm, alignItems: "flex-start" },
   tip: { color: colors.textDim, fontSize: 13, textAlign: "center", lineHeight: 19 },
-  hint: { color: colors.textDim, fontSize: 12, lineHeight: 17 },
   liveBar: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   timer: { color: colors.text, fontSize: 16, fontVariant: ["tabular-nums"], fontWeight: "600" },
   pinBadge: {

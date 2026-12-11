@@ -18,6 +18,27 @@ try {
   Speech = null;
 }
 
+/**
+ * iPhone speech recognition only offers some locales (for Arabic usually just "ar-SA", not Egyptian or other
+ * dialects). Loaded once; `deviceLocale` then swaps an unavailable dialect for one of the same language the
+ * iPhone has, instead of failing with "language not supported". Android and browsers accept the dialects as they are.
+ */
+let iosLocales: string[] | null = null;
+async function loadIosLocales() {
+  if (Platform.OS !== "ios" || iosLocales || !Speech) return;
+  try {
+    iosLocales = (await Speech.getSupportedLocales({})).locales;
+  } catch {
+    iosLocales = [];
+  }
+}
+function deviceLocale(locale: string): string {
+  if (!iosLocales?.length || iosLocales.includes(locale)) return locale;
+  const lang = locale.split(/[-_]/)[0];
+  const sameLanguage = iosLocales.filter((l) => l.split(/[-_]/)[0] === lang);
+  return sameLanguage.find((l) => l === "ar-SA") ?? sameLanguage[0] ?? locale;
+}
+
 export type CaptureStatus = "idle" | "starting" | "listening" | "error";
 
 interface Options {
@@ -64,7 +85,7 @@ export function useSpeechCapture({ locale, onPartial, onFinal }: Options) {
 
   const startRecognizer = useCallback(() => {
     Speech?.start({
-      lang: localeRef.current,
+      lang: deviceLocale(localeRef.current),
       interimResults: true,
       continuous: true,
       addsPunctuation: true,
@@ -190,6 +211,7 @@ export function useSpeechCapture({ locale, onPartial, onFinal }: Options) {
       setError("speech.notAllowed");
       return false;
     }
+    await loadIosLocales();
     wantRunning.current = true;
     everListened.current = false;
     retryDelay.current = 150;

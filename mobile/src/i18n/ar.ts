@@ -142,6 +142,7 @@ export const ar: Record<TKey, string> = {
   "speak.titlePlaceholder": "مثال: الاجتماع الأسبوعي للفريق",
   "speak.dialect": "لهجتك العربية",
   "speak.dialectHint": "اختيار لهجتك يحسّن دقة التعرّف على الكلام.",
+  "speak.dialectHintIphone": "على الآيفون يُتعرَّف على الكلام العربي بالفصحى، وهي تفهم هذه اللهجة أيضاً. أما هواتف أندرويد والكمبيوتر فتتعرّف على اللهجة نفسها.",
   "speak.language": "لغة التحدث",
   "speak.languageHint": "اللغة التي ستتحدث بها في هذه الجلسة.",
   "speech.languageNotSupportedOther": "التعرّف على الكلام بهذه اللغة غير متاح على هذا الجهاز. جرّب متصفحًا أو جهازًا آخر.",
@@ -388,5 +389,4 @@ export const ar: Record<TKey, string> = {
   "liveBar.live": "أنت على الهواء",
   "liveBar.listeners": "{count} يستمعون",
   "liveBar.back": "العودة إلى البث",
-  "speak.keepGoingHint": "يمكنك فتح صفحات أخرى أو مراجعة ملاحظاتك وسيستمر البث. على الكمبيوتر، اترك لسان كاست مفتوحًا في نافذة مستقلة (وليس في تبويب بالخلفية) ليستمر المتصفح في سماعك.",
 };
